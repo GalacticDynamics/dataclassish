@@ -1,0 +1,4 @@
+# Index only the package source: everything outside src/ (tests, benchmarks, docs,
+# CI, config) is out. Wrong for a repository with code outside src/.
+/*
+!/src/
