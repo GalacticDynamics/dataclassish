@@ -87,7 +87,11 @@ repos:
         name: graphify update
         language: python
         additional_dependencies: ["graphifyy==0.9.119"]
-        entry: env PYTHONHASHSEED=0 graphify update . --force
+        # `env` is not on PATH on Windows, so set PYTHONHASHSEED from Python instead.
+        entry:
+          python -c "import os, subprocess, sys;
+          sys.exit(subprocess.call(['graphify', 'update', '.', '--force'],
+          env=dict(os.environ, PYTHONHASHSEED='0')))"
         pass_filenames: false
         always_run: true
 

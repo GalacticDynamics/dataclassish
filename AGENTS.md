@@ -19,8 +19,10 @@ Querying it is cheaper and more accurate than grepping. The rules:
   - `graphify explain "<symbol>"` — one symbol and its neighbours
   - `graphify path "<A>" "<B>"` — how two things connect
   - `graphify-out/GRAPH_REPORT.md` — hubs and subsystems, for broad architecture
-    review only Read source files for the lines a query has already located, not
-    to find them.
+    review only
+
+  Read source files for the lines a query has already located, not to find them.
+
 - Put this rule in every subagent prompt you write that explores the code. A
   subagent that greps from scratch undoes the point of the graph.
 - After changing code, refresh it: `PYTHONHASHSEED=0 graphify update . --force`
