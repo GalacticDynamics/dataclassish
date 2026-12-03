@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: read # for the milestone lookup
 
     steps:
       # github.token is read-only here and Actions may not open pull requests, so this needs a
@@ -74,14 +75,16 @@ jobs:
           fi
 
       # main requires the "Milestone Check", which fails a pull request with no milestone, and
-      # the weekly pull request would otherwise never be mergeable. Use the newest open one.
+      # the weekly pull request would otherwise never be mergeable. Use the newest open one; with
+      # none open the pull request has no milestone and the check blocks it, so keep one open.
       - name: Pick a milestone
         id: milestone
         if: steps.drift.outputs.drifted == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          number=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open" --jq 'max_by(.number).number')
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/milestones?state=open" \
+            --jq '.[].number' | sort -n | tail -1)
           echo "number=$number" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request
