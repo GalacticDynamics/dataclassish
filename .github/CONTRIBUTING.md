@@ -68,15 +68,13 @@ call, and nothing leaves your machine. Every edge is marked `EXTRACTED`
 (explicit in the source) or `INFERRED` (resolved by graphify), so you can tell
 what was read from what was deduced.
 
-The graph is committed, and the commit checks rebuild it. Install the pinned
-release and register the merge driver once per clone, so two branches that both
-changed the graph merge cleanly:
+The graph is committed, and the commit checks rebuild it. The same hook
+registers the merge driver that lets two branches which both changed the graph
+merge cleanly, so there is nothing to set up. To query it, install the pinned
+release:
 
 ```bash
 uv tool install "graphifyy==0.9.119"
-PY="$(sed -n '1s/^#!//p' "$(command -v graphify)")"
-git config merge.graphify.name "graphify graph.json union merge"
-git config merge.graphify.driver "\"$PY\" -m graphify merge-driver %O %A %B"
 ```
 
 Then query it:
@@ -91,7 +89,16 @@ Day to day:
 
 - The rebuild runs with your other commit checks. Like a formatter, it rebuilds
   and stops the commit; `git add graphify-out/graph.json` and commit again.
-- Commit without rebuilding: `SKIP=graphify-update git commit ...`.
+- Commit without rebuilding: `SKIP=graphify-update git commit ...`. A clone that
+  only ever commits that way never registers the merge driver; register it by
+  hand:
+
+  ```bash
+  PY="$(sed -n '1s/^#!//p' "$(command -v graphify)")"
+  git config merge.graphify.name "graphify graph.json union merge"
+  git config merge.graphify.driver "\"$PY\" -m graphify merge-driver %O %A %B"
+  ```
+
 - If a rebuild is ever refused because the graph would shrink (you deleted
   code), use `GRAPHIFY_FORCE=1 git commit ...`. It usually just shrinks and says
   nothing.

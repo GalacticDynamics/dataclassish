@@ -91,11 +91,17 @@ repos:
         # clustering differs on 3.11, and this must match `uvx --python` in graphify.yml.
         language_version: python3.12
         additional_dependencies: ["graphifyy==0.9.119"]
-        # `env` is not on PATH on Windows, so set PYTHONHASHSEED from Python instead.
+        # One Python call, so there is no `env` to be missing on Windows and no per-clone setup:
+        # it registers the graph merge driver (pointing at this hook environment's interpreter,
+        # rewritten on every commit), then rebuilds. chr(39) and chr(92) are a single quote and a
+        # backslash, which this double-quoted entry cannot hold.
         entry:
-          python -c "import os, subprocess, sys;
-          sys.exit(subprocess.call(['graphify', 'update', '.', '--force'],
-          env=dict(os.environ, PYTHONHASHSEED='0')))"
+          python -c "import os, subprocess, sys; subprocess.call(['git',
+          'config', 'merge.graphify.name', 'graphify graph.json union merge']);
+          subprocess.call(['git', 'config', 'merge.graphify.driver', chr(39) +
+          sys.executable.replace(chr(92), '/') + chr(39) + ' -m graphify
+          merge-driver %O %A %B']); sys.exit(subprocess.call(['graphify',
+          'update', '.', '--force'], env=dict(os.environ, PYTHONHASHSEED='0')))"
         pass_filenames: false
         always_run: true
 
