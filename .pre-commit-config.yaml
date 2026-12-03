@@ -87,8 +87,9 @@ repos:
         name: graphify update
         language: python
         # graphifyy requires Python >=3.11.5,<3.15; without this the hook environment is built with
-        # whatever Python the hook runner itself is on. This is the repository's own Python.
-        language_version: python3.11
+        # whatever Python the hook runner itself is on. 3.12, not the repository's 3.11 floor: the
+        # clustering differs on 3.11, and this must match `uvx --python` in graphify.yml.
+        language_version: python3.12
         additional_dependencies: ["graphifyy==0.9.119"]
         # `env` is not on PATH on Windows, so set PYTHONHASHSEED from Python instead.
         entry:

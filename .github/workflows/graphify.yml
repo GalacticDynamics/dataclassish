@@ -56,7 +56,8 @@ jobs:
             exit 1
           fi
           echo "Rebuilding with $pin"
-          PYTHONHASHSEED=0 uvx --from "$pin" graphify update . --force
+          # Same Python as the hook's language_version: the graph's communities differ on 3.11.
+          PYTHONHASHSEED=0 uvx --python 3.12 --from "$pin" graphify update . --force
 
       # A rebuild on one platform is byte-for-byte reproducible: .graphifyignore pins what is
       # indexed, PYTHONHASHSEED=0 pins community numbering, and update keeps the stored
