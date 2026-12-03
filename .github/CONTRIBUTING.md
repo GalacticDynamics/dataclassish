@@ -97,6 +97,8 @@ Day to day:
   nothing.
 - If the graph ever conflicts in a merge, rebuild rather than edit it:
   `rm graphify-out/graph.json && PYTHONHASHSEED=0 graphify update . --force && git add graphify-out/graph.json`.
+- The graph indexes only `src/`. Tests, benchmarks, docs and configuration are
+  not in it, so it cannot tell you which tests cover a symbol; grep for that.
 - A changed `graph.json` in a pull request is generated output. It is one line,
   collapsed by GitHub, and is not reviewed.
 - The rebuild may rewrite the graph the first time you commit in a working

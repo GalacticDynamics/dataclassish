@@ -72,6 +72,17 @@ jobs:
             echo "The committed graph has drifted from the code."
           fi
 
+      # main requires the "Milestone Check", which fails a pull request with no milestone, and
+      # the weekly pull request would otherwise never be mergeable. Use the newest open one.
+      - name: Pick a milestone
+        id: milestone
+        if: steps.drift.outputs.drifted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open" --jq 'max_by(.number).number')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
       - name: Open pull request
         if: steps.drift.outputs.drifted == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
@@ -95,3 +106,4 @@ jobs:
             Generated output, one line, collapsed by GitHub. Nothing to review beyond a green build.
           branch: chore/refresh-graphify
           delete-branch: true
+          milestone: ${{ steps.milestone.outputs.number }}

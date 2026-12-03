@@ -43,6 +43,9 @@ Querying it is cheaper and more accurate than grepping. The rules:
   depends on which files are on disk, and a generated `_version.py` is enough to
   move community numbering. Stage it and commit; it is not a bug and not a
   reason to skip the hook.
+- The graph indexes only `src/`. Tests, benchmarks, docs and configuration are
+  not in it, so a query will not tell you which tests cover a symbol; grep for
+  that.
 - Skip the graph only when the task is about the graph tooling itself being
   stale or wrong, or when asked to. An uncommitted or just-rebuilt graph file is
   normal and is not a reason to skip it.
