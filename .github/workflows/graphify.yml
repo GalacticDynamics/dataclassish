@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: read # for the milestone lookup
 
     steps:
       # github.token is read-only here and Actions may not open pull requests, so this needs a
@@ -82,7 +83,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          number=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open" --jq 'max_by(.number).number // empty')
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/milestones?state=open" \
+            --jq '.[].number' | sort -n | tail -1)
           echo "number=$number" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request
