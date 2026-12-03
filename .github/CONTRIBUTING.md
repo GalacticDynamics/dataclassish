@@ -70,8 +70,9 @@ what was read from what was deduced.
 
 The graph is committed, and the commit checks rebuild it. The same hook
 registers the merge driver that lets two branches which both changed the graph
-merge cleanly, so there is nothing to set up. To query it, install the pinned
-release:
+merge cleanly. The first hook run in a clone (your first commit, or
+`pre-commit run graphify-update`) registers it, so there is nothing to set up
+beforehand. To query it, install the pinned release:
 
 ```bash
 uv tool install "graphifyy==0.9.119"
