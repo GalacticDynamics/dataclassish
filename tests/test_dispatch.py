@@ -99,10 +99,7 @@ class OwnReplace:
 
 
 def test_dataclass_with_own_replace_dispatch():
-    """``__replace__`` also wins before 3.13.
-
-    The dataclass methods used to match there as well as the ``__replace__`` ones.
-    """
+    """``__replace__`` also wins before 3.13."""
     p = OwnReplace()
     assert dataclassish.get_field(p, "x") == 1
     assert dataclassish.replace(p, x=3) == OwnReplace(3, 99)

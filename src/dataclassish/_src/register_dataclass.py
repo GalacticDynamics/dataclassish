@@ -22,11 +22,9 @@ from plum import dispatch
 from .register_base import _recursive_replace_helper
 
 # ===================================================================
-
-# ===================================================================
 # Replace
 
-# precedence=-1 lets a class's own or inherited `__replace__` win below 3.13.
+# precedence=-1 lets `__replace__` win below 3.13, even inherited (unlike 3.13).
 if sys.version_info < (3, 13):
 
     @dispatch(precedence=-1)
