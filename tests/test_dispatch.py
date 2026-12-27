@@ -84,3 +84,26 @@ def test_abstractflag_raises(call, obj):
     """`AbstractFlag` itself is rejected."""
     with pytest.raises(ValueError, match="AbstractFlag"):
         call(obj)
+
+
+@dataclass
+class OwnReplace:
+    """A dataclass with its own ``__replace__``."""
+
+    x: int = 1
+    y: int = 2
+
+    def __replace__(self, /, **changes):
+        """Replace ``x``, and mark that this method ran with ``y``."""
+        return OwnReplace(changes.get("x", self.x), y=99)
+
+
+def test_dataclass_with_own_replace_dispatch():
+    """``__replace__`` wins on every Python, not only from 3.13.
+
+    Before 3.13 the dataclass methods matched as well as the ``__replace__`` ones.
+    """
+    p = OwnReplace()
+    assert dataclassish.get_field(p, "x") == 1
+    assert dataclassish.replace(p, x=3) == OwnReplace(3, 99)
+    assert dataclassish.replace(p, {"x": 3}) == OwnReplace(3, 99)

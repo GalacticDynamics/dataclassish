@@ -21,11 +21,14 @@ from plum import dispatch
 
 from .register_base import _recursive_replace_helper
 
+# A dataclass with its own ``__replace__`` also matches the ``CanReplaceSelf``
+# methods, which must win, as they do from 3.13. Hence ``precedence=-1`` below.
+
 # ===================================================================
 
 if sys.version_info < (3, 13):
 
-    @dispatch
+    @dispatch(precedence=-1)  # type: ignore[call-overload,untyped-decorator]
     def get_field(obj: opt.dataclasses.HasDataclassFields, k: str, /) -> Any:
         """Get a field of a dataclass instance by name.
 
@@ -51,7 +54,7 @@ if sys.version_info < (3, 13):
 
 if sys.version_info < (3, 13):
 
-    @dispatch
+    @dispatch(precedence=-1)
     def replace(
         obj: opt.dataclasses.HasDataclassFields, /, **kwargs: Any
     ) -> opt.dataclasses.HasDataclassFields:
@@ -76,7 +79,7 @@ if sys.version_info < (3, 13):
         """
         return _dataclass_replace(obj, **kwargs)
 
-    @dispatch  # type: ignore[no-redef]
+    @dispatch(precedence=-1)  # type: ignore[no-redef]
     def replace(
         obj: opt.dataclasses.HasDataclassFields, fs: Mapping[str, Any], /
     ) -> opt.dataclasses.HasDataclassFields:
