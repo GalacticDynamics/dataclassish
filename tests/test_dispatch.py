@@ -99,9 +99,9 @@ class OwnReplace:
 
 
 def test_dataclass_with_own_replace_dispatch():
-    """``__replace__`` wins on every Python, not only from 3.13.
+    """``__replace__`` also wins before 3.13.
 
-    Before 3.13 the dataclass methods matched as well as the ``__replace__`` ones.
+    The dataclass methods used to match there as well as the ``__replace__`` ones.
     """
     p = OwnReplace()
     assert dataclassish.get_field(p, "x") == 1
