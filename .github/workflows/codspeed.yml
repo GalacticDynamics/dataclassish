@@ -40,7 +40,7 @@ jobs:
         run: uv sync --no-default-groups --group test --locked
 
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@f99becdce5e5d51fd556489ebef684f4ecfd6286 # v4.18.5
+        uses: CodSpeedHQ/action@01e9a8a1ba73bc29137fe35fcee980e6c565fe16 # v5.8.3
         with:
           mode: simulation
           run: uv run --frozen pytest benchmarks/ --codspeed -p no:sybil
