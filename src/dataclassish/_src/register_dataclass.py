@@ -19,36 +19,12 @@ from plum import dispatch
 from .register_base import _recursive_replace_helper
 
 # ===================================================================
-
-if sys.version_info < (3, 13):
-
-    @dispatch
-    def get_field(obj: opt.dataclasses.HasDataclassFields, k: str, /) -> Any:
-        """Get a field of a dataclass instance by name.
-
-        Examples:
-        >>> from dataclasses import dataclass
-        >>> from dataclassish import get_field
-
-        >>> @dataclass
-        ... class Point:
-        ...     x: float
-        ...     y: float
-
-        >>> p = Point(1.0, 2.0)
-        >>> get_field(p, "x")
-        1.0
-
-        """
-        return getattr(obj, k)
-
-
-# ===================================================================
 # Replace
 
+# precedence=-1 lets `__replace__` win below 3.13, even inherited (unlike 3.13).
 if sys.version_info < (3, 13):
 
-    @dispatch
+    @dispatch(precedence=-1)
     def replace(
         obj: opt.dataclasses.HasDataclassFields, /, **kwargs: Any
     ) -> opt.dataclasses.HasDataclassFields:
@@ -73,7 +49,7 @@ if sys.version_info < (3, 13):
         """
         return _dataclass_replace(obj, **kwargs)
 
-    @dispatch  # type: ignore[no-redef]
+    @dispatch(precedence=-1)  # type: ignore[no-redef]
     def replace(
         obj: opt.dataclasses.HasDataclassFields, fs: Mapping[str, Any], /
     ) -> opt.dataclasses.HasDataclassFields:
